@@ -367,7 +367,6 @@ func (tree *MutableTree) Remove(key []byte) ([]byte, bool, error) {
 // - new leftmost leaf key for tree after successfully removing 'key' if changed.
 // - the removed value
 func (tree *MutableTree) recursiveRemove(node *Node, key []byte) (newSelf *Node, newKey []byte, newValue []byte, removed bool, err error) {
-	tree.logger.Debug("recursiveRemove", "node", node, "key", key)
 	if node.isLeaf() {
 		if bytes.Equal(key, node.key) {
 			return nil, nil, node.value, true, nil
@@ -737,8 +736,6 @@ func (tree *MutableTree) SaveVersion() ([]byte, int64, error) {
 
 		return nil, version, fmt.Errorf("version %d was already saved to different hash from %X (existing nodeKey %d)", version, newHash, existingNodeKey)
 	}
-
-	tree.logger.Debug("SAVE TREE", "version", version)
 
 	// save new fast nodes
 	if !tree.skipFastStorageUpgrade {
